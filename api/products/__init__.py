@@ -3,11 +3,12 @@ import logging
 import os
 
 import azure.functions as func
-from azure.data.tables import TableClient
 
 
 def main(req: func.HttpRequest) -> func.HttpResponse:
     try:
+        from azure.data.tables import TableClient
+
         client = TableClient.from_connection_string(
             os.environ["STORAGE_CONNECTION_STRING"],
             table_name="products",
@@ -19,10 +20,10 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
         ]
         products.sort(key=lambda p: p["id"])
         return func.HttpResponse(json.dumps(products), mimetype="application/json")
-    except Exception:
+    except Exception as e:
         logging.exception("Failed to read products")
         return func.HttpResponse(
-            json.dumps({"error": "Could not read products"}),
+            json.dumps({"error": type(e).__name__}),
             status_code=500,
             mimetype="application/json",
         )
