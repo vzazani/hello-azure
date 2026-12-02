@@ -20,8 +20,5 @@ Azure Static Web Apps, GitHub, GitHub Actions.
 4. Tested the pipeline: changed the page, pushed the change, and
    confirmed the site updated automatically.
 
-## What I learned
-- How Azure organizes resources (subscription, resource group, resource).
-- How a CI/CD workflow runs from a push to a live deployment.
-- How to handle a regional availability restriction when creating
-  a resource.
+
+  
