@@ -5,7 +5,24 @@
   <title>Hello Azure</title>
 </head>
 <body>
-  <h1>Hello από την Βασιλική</h1>
-  <p>Αυτή είναι η πρώτη μου σελίδα στο Azure.</p>
+  <h1>Hello Azure</h1>
+  <p>Τα προϊόντα παρακάτω έρχονται από ένα Azure Function API.</p>
+  <ul id="products"></ul>
+
+  <script>
+    fetch("/api/products")
+      .then(response => response.json())
+      .then(products => {
+        const list = document.getElementById("products");
+        products.forEach(p => {
+          const item = document.createElement("li");
+          item.textContent = p.name + " - " + p.price + " €";
+          list.appendChild(item);
+        });
+      })
+      .catch(() => {
+        document.getElementById("products").textContent = "Δεν φορτώθηκαν τα προϊόντα.";
+      });
+  </script>
 </body>
 </html>
