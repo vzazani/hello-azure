@@ -1,11 +1,28 @@
 import json
+import logging
+import os
+
 import azure.functions as func
+from azure.data.tables import TableClient
 
 
 def main(req: func.HttpRequest) -> func.HttpResponse:
-    products = [
-        {"id": 1, "name": "Coffee mug", "price": 8.5},
-        {"id": 2, "name": "Notebook", "price": 4.0},
-        {"id": 3, "name": "Pen set", "price": 3.2},
-    ]
-    return func.HttpResponse(json.dumps(products), mimetype="application/json")
+    try:
+        client = TableClient.from_connection_string(
+            os.environ["STORAGE_CONNECTION_STRING"],
+            table_name="products",
+        )
+        entities = client.query_entities("PartitionKey eq 'product'")
+        products = [
+            {"id": int(e["RowKey"]), "name": e["name"], "price": e["price"]}
+            for e in entities
+        ]
+        products.sort(key=lambda p: p["id"])
+        return func.HttpResponse(json.dumps(products), mimetype="application/json")
+    except Exception as e:
+        logging.exception("Failed to read products")
+        return func.HttpResponse(
+            json.dumps({"error": type(e).__name__}),
+            status_code=500,
+            mimetype="application/json",
+        )
