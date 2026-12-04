@@ -36,13 +36,5 @@ api/
     __init__.py             function code
 ```
 
-## What I learned
-- How Azure organizes resources (subscription, resource group, resource) and how to set a budget alert.
-- How a CI/CD workflow runs from a push to a live deployment.
-- How an HTTP-triggered function is wired: `function.json` defines the trigger, and the folder name becomes the route.
-- How to keep secrets out of the code by using application settings.
-- Troubleshooting: handling regional availability restrictions, correcting a generated workflow with an empty `api_location`, and isolating a failing deployment by returning to the last working state and re-adding changes one at a time.
-- How to read requests and errors in Application Insights.
-
 ## Next steps
 A containerized version with Docker, and infrastructure defined as code with Bicep.
