@@ -34,6 +34,7 @@ api/
   products/
     function.json           trigger and bindings
     __init__.py             function code
+.github/workflows/          GitHub Actions deployment workflow
 ```
 
 ## Next steps
