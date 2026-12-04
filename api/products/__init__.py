@@ -22,7 +22,7 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
     except Exception as e:
         logging.exception("Failed to read products")
         return func.HttpResponse(
-            json.dumps({"error": type(e).__name__}),
+            json.dumps({"error": "Could not read products"}),
             status_code=500,
             mimetype="application/json",
         )
